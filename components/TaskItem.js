@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
-const TaskItem = ({ task, onComplete, onDelete }) => {
+const TaskItem = ({ task, onComplete, onDelete, darkMode }) => {
   return (
-    <View style={styles.taskContainer}>
-      <TouchableOpacity onPress={() => onComplete(task.id)}>
-        <Text style={[styles.taskText, task.completed && styles.completed]}>
+    <View style={[styles.taskContainer, { backgroundColor: darkMode ? '#333' : '#f5f5f5' }]}>
+      <TouchableOpacity onPress={() => onComplete(task.id)} style={{ flex: 1 }}>
+        <Text style={[styles.taskText, task.completed && styles.completed, { color: darkMode ? '#fff' : '#333' }]}>
           {task.title}
         </Text>
       </TouchableOpacity>
@@ -22,22 +22,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#f5f5f5',
     padding: 12,
     marginVertical: 5,
     borderRadius: 10,
   },
-  taskText: {
-    fontSize: 16,
-    color: '#333',
-  },
-  completed: {
-    textDecorationLine: 'line-through',
-    color: '#888',
-  },
-  deleteBtn: {
-    fontSize: 18,
-  },
+  taskText: { fontSize: 16 },
+  completed: { textDecorationLine: 'line-through', color: '#888' },
+  deleteBtn: { fontSize: 18 },
 });
 
 export default TaskItem;

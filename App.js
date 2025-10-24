@@ -1,38 +1,43 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 
-// ✅ Correct imports (make sure folder name is 'screens' in lowercase)
-import HomeScreen from './screens/HomeScreen';
-import CompletedScreen from './screens/CompletedScreen';
+import TaskScreen from './screens/TaskScreen';
 import CalendarScreen from './screens/CalendarScreen';
-
+import ProfileScreen from './screens/ProfileScreen';
 
 const Tab = createBottomTabNavigator();
 
 export default function App() {
+  const [darkMode, setDarkMode] = useState(false);
+
   return (
     <NavigationContainer>
       <Tab.Navigator
         screenOptions={({ route }) => ({
           tabBarIcon: ({ color, size }) => {
             let iconName;
-
-            if (route.name === 'Home') iconName = 'list';
-            else if (route.name === 'Completed') iconName = 'checkmark-done';
+            if (route.name === 'Tasks') iconName = 'list';
             else if (route.name === 'Calendar') iconName = 'calendar';
-
+            else if (route.name === 'Profile') iconName = 'person';
             return <Ionicons name={iconName} size={size} color={color} />;
           },
           tabBarActiveTintColor: '#007AFF',
           tabBarInactiveTintColor: 'gray',
           headerShown: false,
+          tabBarStyle: { backgroundColor: darkMode ? '#121212' : '#fff' },
         })}
       >
-        <Tab.Screen name="Home" component={HomeScreen} />
-        <Tab.Screen name="Completed" component={CompletedScreen} />
-        <Tab.Screen name="Calendar" component={CalendarScreen} />
+        <Tab.Screen name="Tasks">
+          {() => <TaskScreen darkMode={darkMode} />}
+        </Tab.Screen>
+        <Tab.Screen name="Calendar">
+          {() => <CalendarScreen darkMode={darkMode} />}
+        </Tab.Screen>
+        <Tab.Screen name="Profile">
+          {() => <ProfileScreen darkMode={darkMode} setDarkMode={setDarkMode} />}
+        </Tab.Screen>
       </Tab.Navigator>
     </NavigationContainer>
   );
